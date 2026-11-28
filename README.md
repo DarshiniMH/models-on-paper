@@ -37,6 +37,6 @@ models-on-paper/
 ├── .gitignore
 ├── 01_hubstat_rdd.ipynb   # loads Hugging Face models from GCS, extracts arXiv IDs, saves to processed/hub_stats
 ├── 01_arxiv_rdd.ipynb     # loads arXiv metadata from GCS, cleans categories and dates, saves to processed/arxiv
-└── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID
+└── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID, saves to processed/joined_data
 ```
 **Run order:** run `01_hubstat_rdd.ipynb` and `01_arxiv_rdd.ipynb` (either order), then run `02_join_rdds.ipynb`.
