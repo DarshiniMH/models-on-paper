@@ -3,4 +3,5 @@
 .ipynb_checkpoints
 .venv/
 *key*.json
+*.env
 modelsonpaper-*.json
