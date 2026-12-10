@@ -1,5 +1,9 @@
-pyspark==4.1.0
+# Installed on databricks cluster
+plotly==7.1.0
+pandas==2.2.3
 huggingface_hub==2.4.0
+
+# Already provided by Databricks runtime
+pyspark==4.1.0
 databricks-sdk==0.170.0
 ipykernel==7.4.0
-plotly==7.1.0
