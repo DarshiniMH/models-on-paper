@@ -8,6 +8,8 @@ How research papers on arXiv turn into open models on Hugging Face.
 - Darshini Mysore Harishwara
 
 ## Problem statements
+With rise in number and usage of large language model and other aritifical intelligent models, we wanted to look at how it is used and studied in different papers. Additionally we also wanted to look at whether it is used in different fields than they firstly intend to be use. To do so, we decide to analyse model archive logs on Hugging Face and papers on arXiv related to artificial intelligence. To investigate this, we asked these three following questions:
+
 1. **Which research fields drive model downloads and is it concentrated in few popular fields?** how many models are built/downloaded for each arXiv category and see which specific category/field(s) is popular?
 2. **How fast does research become a model?** For each paper, the time from its first arXiv version to the first Hugging Face model that cites it, is that gap shrinking from 2022 to 2026?
 3. **Do papers from one field get used for a different task ?** Whether papers from one field used for a different task (computer vision to language model or vice versa) and also if a single model/paper cites from two different categories?
@@ -37,6 +39,9 @@ models-on-paper/
 ├── .gitignore
 ├── 01_hubstat_rdd.ipynb   # loads Hugging Face models from GCS, extracts arXiv IDs, saves to processed/hub_stats
 ├── 01_arxiv_rdd.ipynb     # loads arXiv metadata from GCS, cleans categories and dates, saves to processed/arxiv
-└── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID, saves to processed/joined_data
+├── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID, saves to processed/joined_data
+├──
+├──
+└── 05_model_use_across_fields.ipynb     # analyses joined data to answer Question 3 from problem statement
 ```
-**Run order:** run `01_hubstat_rdd.ipynb` and `01_arxiv_rdd.ipynb` (either order), then run `02_join_rdds.ipynb`.
+**Run order:** run `01_hubstat_rdd.ipynb` and `01_arxiv_rdd.ipynb` (either order), then run `02_join_rdds.ipynb`. Data analysis notebooks (03, 04, 05) can run in any order after running the previous three notebooks.
