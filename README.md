@@ -12,7 +12,7 @@ With rise in number and usage of large language model and other aritifical intel
 
 1. **Which research fields drive model downloads and is it concentrated in few popular fields?** how many models are built/downloaded for each arXiv category and see which specific category/field(s) is popular?
 2. **How fast does research become a model?** For each paper, the time from its first arXiv version to the first Hugging Face model that cites it, is that gap shrinking from 2022 to 2026?
-3. **Do papers from one field get used for a different task ?** Whether papers from one field used for a different task (computer vision to language model or vice versa) and also if a single model/paper cites from two different categories?
+3. **Do models from one field get used in papers from other fields?** We check two things: (1) whether a model is used in papers from a field different from its own (e.g., a computer vision model in a paper from natural language processing), and (2) whether a single model is used in papers from two or more different fields.
 
 ## Data Sources with URL, Description, Schema
 ### Data source A
@@ -59,8 +59,10 @@ models-on-paper/
 **Notebook:**
 
 
-### Q3: Do papers from one field get used for a different task ?
+### Q3: Do models from one field get used in papers from other fields?
 **Notebook:** `05_model_use_across_fields.ipynb`
+- Most models (over 120k) are referenced in papers from only one field group. The most common cross-field combination was Computer Vision and Natural Language Processing.
+- Most models are referenced in papers from their own field group. A little less than one third are referenced in papers from a different field group, such as Natural Language Processing models in Computer Vision papers.
 
 
 
