@@ -41,7 +41,7 @@ models-on-paper/
 ├── 01_arxiv_rdd.ipynb     # loads arXiv metadata from GCS, cleans categories and dates, saves to processed/arxiv
 ├── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID, saves to processed/joined_data
 ├── 03_eda_downloads_by_category.ipynb   # Q1: downloads and models per arXiv category, how concentrated downloads are
-├──
+├── 04_eda_paper_to_model_time.ipynb     # Q2: days from first arXiv version to first HF model, and the trend 2022–2026
 └── 05_model_use_across_fields.ipynb     # analyses joined data to answer Question 3 from problem statement
 ```
 
@@ -56,8 +56,10 @@ models-on-paper/
 - The number of models is not a good indicator of use. Artificial Intelligence (cs.AI) has the most models (104,786) but only 2.1% of downloads, partly because 98,579 of them cite one paper (`2504.07091`) and appear to be automated uploads with 59 downloads in total. Robotics (cs.RO) has about 14.8k models but under 0.1% of downloads.
 
 ### Q2: How fast does research become a model?
-**Notebook:**
-
+**Notebook:** `04_eda_paper_to_model_time.ipynb`
+- For each paper from 2022–2026, we measured the days from its first arXiv version to the first Hugging Face model that cites it. Rows with Hugging Face's placeholder date (2022-03-02) and models dated before their paper were removed, leaving 13,232 papers.
+- The delay varies widely: 22.2% of papers get a model within a week, while 22.5% wait more than a year.
+- The gap is shrinking: the median delay fell from 561 days (2022 papers) to 87 days (2025 papers). Using the same 180-day window for every year, the share of papers with a model within 30 days rose from 36.8% (2022) to 56.6% (2025).
 
 ### Q3: Do models from one field get used in papers from other fields?
 **Notebook:** `05_model_use_across_fields.ipynb`
