@@ -40,8 +40,36 @@ models-on-paper/
 ├── 01_hubstat_rdd.ipynb   # loads Hugging Face models from GCS, extracts arXiv IDs, saves to processed/hub_stats
 ├── 01_arxiv_rdd.ipynb     # loads arXiv metadata from GCS, cleans categories and dates, saves to processed/arxiv
 ├── 02_join_rdds.ipynb     # joins the two datasets on arXiv ID, saves to processed/joined_data
-├──
+├── 03_eda_downloads_by_category.ipynb   # Q1: downloads and models per arXiv category, how concentrated downloads are
 ├──
 └── 05_model_use_across_fields.ipynb     # analyses joined data to answer Question 3 from problem statement
 ```
-**Run order:** run `01_hubstat_rdd.ipynb` and `01_arxiv_rdd.ipynb` (either order), then run `02_join_rdds.ipynb`. Data analysis notebooks (03, 04, 05) can run in any order after running the previous three notebooks.
+
+
+## Results
+
+### Q1: Which research fields drive model downloads and is it concentrated in few popular fields?
+**Notebook:** `03_eda_downloads_by_category.ipynb`
+
+- One paper, `1910.09700` ("Quantifying the Carbon Emissions of Machine Learning", cs.CY), is cited by 398,378 models because it is linked in the Environmental Impact section of Hugging Face's default model card template. These are template citations, not real use, so this paper is removed before counting.
+- After removing it, downloads are highly concentrated: Computation and Language (cs.CL) alone has 56.5% of downloads, the top 3 categories have 80.5%, and the top 5 have 92.6%.
+- The number of models is not a good indicator of use. Artificial Intelligence (cs.AI) has the most models (104,786) but only 2.1% of downloads, partly because 98,579 of them cite one paper (`2504.07091`) and appear to be automated uploads with 59 downloads in total. Robotics (cs.RO) has about 14.8k models but under 0.1% of downloads.
+
+### Q2: How fast does research become a model?
+**Notebook:**
+
+
+### Q3: Do papers from one field get used for a different task ?
+**Notebook:** `05_model_use_across_fields.ipynb`
+
+
+
+## How to run
+1. **Databricks:** a Databricks workspace on Google Cloud with a classic (not serverless) cluster, because the notebooks use the RDD API. We used Databricks Runtime 18 LTS (Spark 4.1.0).
+2. **Libraries:** install the packages listed in `requirements.txt` on the cluster (Compute > Libraries).
+3. **Data in GCS:** create a GCS bucket and upload the two datasets (see Data Sources) to `<your-bucket>/hub_stats/` and `<your-bucket>/arxiv/`. In the notebooks, replace `gs://modelsonpaper/` with your bucket.
+4. **Credentials:** create a GCP service account with access to the bucket and download its JSON key. In Databricks, create a secret scope named `gcp_scope` and store `client_email`, `project_id`, `private_key` and `private_key_id` from the key.
+5. **Code:** clone this repo into Databricks as a Git folder and attach the notebooks to your cluster.
+6. **Run order:** run `01_hubstat_rdd.ipynb` and `01_arxiv_rdd.ipynb` (either order), then `02_join_rdds.ipynb`. The analysis notebooks (03, 04, 05) can then run in any order.
+
+**Our setup:** models_on_paper Cluster 3 (Runtime 18 LTS, single node n2-standard-4, `spark.default.parallelism 8`), bucket `gs://modelsonpaper/`. The workspace does not allow committing notebook outputs, so outputs are visible only in our Databricks Git folders (links in the report).
